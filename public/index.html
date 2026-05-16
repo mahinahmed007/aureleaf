@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assam Tea — A Single Bag. Ancient Wisdom Inside.</title>
+  <meta name="description"
+    content="Premium Indian tea steeped in Assam tradition. Discover our ritual blends: Dawn, Dusk, and Night.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    :root {
+      --amber: rgba(245, 158, 11, 1);
+      --amber-8: rgba(245, 158, 11, 0.8);
+      --amber-6: rgba(245, 158, 11, 0.6);
+      --amber-15: rgba(245, 158, 11, 0.15);
+      --amber-3: rgba(245, 158, 11, 0.3);
+      --white: rgba(255, 255, 255, 1);
+      --white-6: rgba(255, 255, 255, 0.6);
+      --white-5: rgba(255, 255, 255, 0.5);
+      --white-3: rgba(255, 255, 255, 0.3);
+      --bg: #030303
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden
+    }
+
+    /* LOADER */
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: #030303;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      transition: opacity 0.8s ease
+    }
+
+    #loader.hidden {
+      opacity: 0;
+      pointer-events: none
+    }
+
+    #loader-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 48px;
+      letter-spacing: 0.25em;
+      color: var(--amber);
+      font-weight: 300
+    }
+
+    #loader-bar-wrap {
+      width: 200px;
+      height: 1px;
+      background: rgba(245, 158, 11, 0.2);
+      border-radius: 1px;
+      overflow: hidden
+    }
+
+    #loader-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--amber);
+      transition: width 0.1s linear
+    }
+
+    #loader-text {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      color: rgba(255, 255, 255, 0.25);
+      text-transform: uppercase
+    }
+
+    /* HEADER */
+    #header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      z-index: 200;
+      background: transparent
+    }
+
+    #header-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15px;
+      letter-spacing: 0.25em;
+      color: var(--amber);
+      font-weight: 400;
+      text-transform: uppercase
+    }
+
+    #header-shop {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      color: var(--white-6);
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      transition: color 0.3s
+    }
+
+    #header-shop:hover {
+      color: var(--amber)
+    }
+
+    /* SCROLL PROGRESS */
+    #scroll-progress {
+      position: fixed;
+      right: 0;
+      top: 0;
+      width: 2px;
+      height: 100vh;
+      background: rgba(245, 158, 11, 0.15);
+      z-index: 100
+    }
+
+    #scroll-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 0%;
+      background: rgba(245, 158, 11, 0.8);
+      transition: height 0.05s linear
+    }
+
+    /* HERO SECTION */
+    #hero {
+      position: relative;
+      height: 800vh
+    }
+
+    #hero-sticky {
+      position: sticky;
+      top: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden
+    }
+
+    #hero-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover
+    }
+
+    /* TEXT OVERLAYS */
+    .overlay {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0;
+      transition: none
+    }
+
+    .ts {
+      text-shadow: 0 0 40px rgba(0, 0, 0, 0.8), 0 2px 20px rgba(0, 0, 0, 0.9)
+    }
+
+    #ov-title {
+      top: 8%;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center
+    }
+
+    #ov-title span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(60px, 9vw, 120px);
+      letter-spacing: 0.3em;
+      color: rgba(245, 158, 11, 0.9);
+      font-weight: 300;
+      display: block
+    }
+
+    #ov-wisdom {
+      bottom: 15%;
+      left: 8%
+    }
+
+    #ov-wisdom p {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(28px, 3.5vw, 42px);
+      color: rgba(255, 255, 255, 0.85);
+      font-weight: 300;
+      line-height: 1.4
+    }
+
+    #ov-wisdom .word {
+      opacity: 0;
+      transition: opacity 0.4s
+    }
+
+    #ov-craft {
+      top: 20%;
+      right: 8%;
+      text-align: right;
+      transform: translateX(60px)
+    }
+
+    #ov-craft p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(26px, 3vw, 38px);
+      color: rgba(245, 158, 11, 0.8);
+      font-weight: 300;
+      line-height: 1.4
+    }
+
+    #ov-nature {
+      bottom: 8%;
+      left: 8%
+    }
+
+    #ov-nature span {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      color: rgba(255, 255, 255, 0.5);
+      text-transform: uppercase
+    }
+
+    #ov-pour {
+      top: 50%;
+      left: 8%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 8px
+    }
+
+    #ov-pour .pw {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(42px, 5vw, 64px);
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 300;
+      opacity: 0
+    }
+
+    #ov-time {
+      top: 12%;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center
+    }
+
+    #ov-time p {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(28px, 3.5vw, 44px);
+      color: rgba(245, 158, 11, 0.85);
+      font-weight: 300;
+      line-height: 1.5
+    }
+
+    #ov-seren {
+      bottom: 12%;
+      right: 8%;
+      text-align: right
+    }
+
+    #ov-seren .s1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(44px, 5.5vw, 72px);
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 300;
+      overflow: hidden;
+      white-space: nowrap
+    }
+
+    #ov-seren .s2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(16px, 2vw, 24px);
+      color: rgba(255, 255, 255, 0.7);
+      font-weight: 300;
+      letter-spacing: 0.1em
+    }
+
+    #ov-cta {
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center
+    }
+
+    #ov-cta a {
+      display: inline-block;
+      padding: 18px 48px;
+      border: 1px solid rgba(245, 158, 11, 0.6);
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--white);
+      text-decoration: none;
+      background: transparent;
+      transition: background 0.3s, border-color 0.3s;
+      pointer-events: all
+    }
+
+    #ov-cta a:hover {
+      background: rgba(245, 158, 11, 0.15);
+      border-color: rgba(245, 158, 11, 0.9)
+    }
+
+    /* COLLECTION */
+    #collection {
+      background: #030303;
+      padding: 120px 0 100px
+    }
+
+    .coll-header {
+      text-align: center;
+      margin-bottom: 72px
+    }
+
+    .coll-eyebrow {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      color: var(--amber);
+      text-transform: uppercase;
+      margin-bottom: 16px
+    }
+
+    .coll-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(42px, 5vw, 64px);
+      color: var(--white);
+      font-weight: 300
+    }
+
+    .cards-wrap {
+      display: flex;
+      gap: 32px;
+      padding: 0 max(48px, calc((100vw - 1260px)/2));
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding-bottom: 24px
+    }
+
+    .cards-wrap::-webkit-scrollbar {
+      display: none
+    }
+
+    .card {
+      flex: 0 0 380px;
+      height: 560px;
+      border-radius: 2px;
+      padding: 48px 40px;
+      display: flex;
+      flex-direction: column;
+      scroll-snap-align: start;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden
+    }
+
+    .card:hover {
+      transform: translateY(-12px)
+    }
+
+    .card-dawn {
+      background: linear-gradient(160deg, #1a0f00, #2d1a00);
+      border-top: 1px solid var(--amber)
+    }
+
+    .card-dawn:hover {
+      box-shadow: 0 24px 60px rgba(245, 158, 11, 0.15), 0 0 0 1px rgba(245, 158, 11, 0.3)
+    }
+
+    .card-dusk {
+      background: linear-gradient(160deg, #0a0a0a, #1a0a00);
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.3)
+    }
+
+    .card-dusk:hover {
+      box-shadow: 0 24px 60px rgba(245, 158, 11, 0.2), 0 0 0 1px rgba(245, 158, 11, 0.6)
+    }
+
+    .card-night {
+      background: linear-gradient(160deg, #050510, #0a0a1a)
+    }
+
+    .card-night:hover {
+      box-shadow: 0 24px 60px rgba(120, 120, 255, 0.1), 0 0 0 1px rgba(255, 255, 255, 0.1)
+    }
+
+    .badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      font-family: 'Inter', sans-serif;
+      font-size: 9px;
+      letter-spacing: 0.15em;
+      color: var(--amber);
+      text-transform: uppercase;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      padding: 4px 8px
+    }
+
+    .card-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 72px;
+      font-weight: 300;
+      line-height: 1;
+      margin-bottom: 16px
+    }
+
+    .card-dawn .card-name,
+    .card-dusk .card-name {
+      color: var(--amber)
+    }
+
+    .card-night .card-name {
+      color: var(--white)
+    }
+
+    .card-img-wrap {
+      position: relative;
+      width: calc(100% + 80px);
+      height: 220px;
+      margin-top: -48px;
+      margin-left: -40px;
+      margin-bottom: 32px;
+      overflow: hidden
+    }
+
+    .card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block
+    }
+
+    .card-img-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100px;
+      pointer-events: none
+    }
+
+    .card-dawn .card-img-overlay {
+      background: linear-gradient(to bottom, transparent, #1a0f00)
+    }
+
+    .card-dusk .card-img-overlay {
+      background: linear-gradient(to bottom, transparent, #0a0a0a)
+    }
+
+    .card-night .card-img-overlay {
+      background: linear-gradient(to bottom, transparent, #050510)
+    }
+
+    .card-blend {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.4);
+      margin-bottom: 12px
+    }
+
+    .card-ingredients {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.6);
+      line-height: 1.6;
+      margin-bottom: auto
+    }
+
+    .card-price {
+      font-family: 'Lora', 'Times New Roman', serif;
+      font-size: 32px;
+      color: var(--white);
+      font-weight: 300;
+      margin-bottom: 16px;
+      margin-top: 24px
+    }
+
+    .card-btn {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--amber);
+      background: transparent;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      padding: 12px 24px;
+      cursor: pointer;
+      transition: background 0.3s, border-color 0.3s;
+      width: 100%;
+      margin-bottom: 16px
+    }
+
+    .card-btn:hover {
+      background: rgba(245, 158, 11, 0.1);
+      border-color: var(--amber)
+    }
+
+    .card-meta {
+      font-family: 'Inter', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: rgba(255, 255, 255, 0.3);
+      text-transform: uppercase
+    }
+
+    /* NEWSLETTER */
+    #newsletter {
+      padding: 140px 48px;
+      background-image: linear-gradient(to bottom, rgba(3, 3, 3, 0.9) 0%, rgba(3, 3, 3, 0.7) 50%, rgba(3, 3, 3, 0.9) 100%), url('newsletter-bg.png');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      text-align: center
+    }
+
+    .nl-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 4.5vw, 52px);
+      color: var(--white);
+      font-weight: 300;
+      margin-bottom: 16px
+    }
+
+    .nl-sub {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.35);
+      letter-spacing: 0.05em;
+      margin-bottom: 48px
+    }
+
+    .nl-form {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px
+    }
+
+    .nl-input {
+      width: 320px;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(245, 158, 11, 0.6);
+      padding: 12px 0;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      color: var(--white);
+      outline: none;
+      text-align: center;
+      letter-spacing: 0.05em
+    }
+
+    .nl-input::placeholder {
+      color: rgba(255, 255, 255, 0.25)
+    }
+
+    .nl-input:focus {
+      border-bottom-color: var(--amber)
+    }
+
+    .nl-btn {
+      background: transparent;
+      border: none;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.2em;
+      color: var(--amber);
+      text-transform: uppercase;
+      cursor: pointer;
+      padding: 8px 0;
+      position: relative
+    }
+
+    .nl-btn::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--amber);
+      transition: width 0.3s
+    }
+
+    .nl-btn:hover::after {
+      width: 100%
+    }
+
+    /* FOOTER */
+    #footer {
+      border-top: 1px solid rgba(245, 158, 11, 0.15);
+      padding: 40px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px
+    }
+
+    .foot-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      color: var(--amber);
+      font-weight: 300;
+      letter-spacing: 0.15em
+    }
+
+    .foot-copy {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.25);
+      letter-spacing: 0.05em
+    }
+
+    .foot-links {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.4);
+      display: flex;
+      gap: 24px
+    }
+
+    .foot-links a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.3s
+    }
+
+    .foot-links a:hover {
+      color: var(--amber);
+      text-decoration: underline
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- LOADER -->
+  <div id="loader">
+    <div id="loader-title">AURELEAF</div>
+    <div id="loader-bar-wrap">
+      <div id="loader-bar"></div>
+    </div>
+    <div id="loader-text">Preparing your ritual…</div>
+  </div>
+
+  <!-- HEADER -->
+  <header id="header">
+    <span id="header-logo">AureLeaf</span>
+    <a id="header-shop" href="#collection">Shop</a>
+  </header>
+
+  <!-- SCROLL PROGRESS -->
+  <div id="scroll-progress">
+    <div id="scroll-fill"></div>
+  </div>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div id="hero-sticky">
+      <canvas id="hero-canvas"></canvas>
+
+      <!-- Overlay 1: Title at 5% -->
+      <div class="overlay ts" id="ov-title"><span> ASSAM TEA</span></div>
+
+      <!-- Overlay 2: Wisdom at 18% -->
+      <div class="overlay ts" id="ov-wisdom">
+        <p id="wisdom-text"></p>
+      </div>
+
+      <!-- Overlay 3: Craft at 30% -->
+      <div class="overlay ts" id="ov-craft">
+        <p>Six ingredients.<br>Centuries of craft.</p>
+      </div>
+
+      <!-- Overlay 4: Nature at 45% -->
+      <div class="overlay ts" id="ov-nature"><span>Watch nature transform.</span></div>
+
+      <!-- Overlay 5: Pour / Wait / Breathe at 58-64% -->
+      <div class="overlay" id="ov-pour">
+        <div class="pw ts" id="pw-pour">Pour.</div>
+        <div class="pw ts" id="pw-wait">Wait.</div>
+        <div class="pw ts" id="pw-breathe">Breathe.</div>
+      </div>
+
+      <!-- Overlay 6: Time at 72% -->
+      <div class="overlay ts" id="ov-time">
+        <p>Three minutes.<br>That is all it takes.</p>
+      </div>
+
+      <!-- Overlay 7: SEREN at 85% -->
+      <div class="overlay" id="ov-seren">
+        <div class="s1 ts" id="seren-text"></div>
+        <div class="s2 ts">Steeped in silence.</div>
+      </div>
+
+      <!-- Overlay 8: CTA at 95% -->
+      <div class="overlay" id="ov-cta">
+        <a href="#collection">BEGIN YOUR RITUAL &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLLECTION -->
+  <section id="collection">
+    <div class="coll-header">
+      <div class="coll-eyebrow">The Collection</div>
+      <div class="coll-title">Choose your ritual.</div>
+    </div>
+    <div class="cards-wrap">
+      <!-- DAWN -->
+      <div class="card card-dawn">
+        <div class="card-img-wrap">
+          <img src="dawn-product.png" class="card-img" alt="Dawn Ritual">
+          <div class="card-img-overlay"></div>
+        </div>
+        <div class="card-name">DAWN</div>
+        <div class="card-blend">Morning Clarity Blend</div>
+        <div class="card-ingredients">Tulsi. Rose. Cardamom. Green tea.</div>
+        <div class="card-price">&#8377; 890</div>
+        <button class="card-btn">Add to Ritual</button>
+        <div class="card-meta">15 Bags &middot; Organic &middot; Assam Origin</div>
+      </div>
+      <!-- DUSK -->
+      <div class="card card-dusk">
+        <div class="badge">Bestseller</div>
+        <div class="card-img-wrap">
+          <img src="dusk-product.png" class="card-img" alt="Dusk Ritual">
+          <div class="card-img-overlay"></div>
+        </div>
+        <div class="card-name">DUSK</div>
+        <div class="card-blend">Evening Unwind Blend</div>
+        <div class="card-ingredients">Chamomile. Rose. Cardamom. Black tea.</div>
+        <div class="card-price">&#8377; 950</div>
+        <button class="card-btn">Add to Ritual</button>
+        <div class="card-meta">15 Bags &middot; Organic &middot; Assam Origin</div>
+      </div>
+      <!-- NIGHT -->
+      <div class="card card-night">
+        <div class="card-img-wrap">
+          <img src="night-product.png" class="card-img" alt="Night Ritual">
+          <div class="card-img-overlay"></div>
+        </div>
+        <div class="card-name">NIGHT</div>
+        <div class="card-blend">Deep Rest Blend</div>
+        <div class="card-ingredients">Ashwagandha. Rose. Lavender. White tea.</div>
+        <div class="card-price">&#8377; 1,050</div>
+        <button class="card-btn">Add to Ritual</button>
+        <div class="card-meta">15 Bags &middot; Organic &middot; Assam Origin</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section id="newsletter">
+    <div class="nl-title">Join the ceremony.</div>
+    <div class="nl-sub">Be the first to know. No noise. Only ritual.</div>
+    <form class="nl-form" onsubmit="return false">
+      <input class="nl-input" type="email" placeholder="your@email.com" id="nl-email">
+      <button class="nl-btn" type="submit">BEGIN &rarr;</button>
+    </form>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="footer">
+    <div class="foot-logo">AureLeaf</div>
+    <div class="foot-copy">&copy; 2026 AureLeaf. Rooted in the hills.</div>
+    <div class="foot-links">
+      <a href="#">Instagram</a>
+      <a href="#">YouTube</a>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script>
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    // ─── ELEMENTS ────────────────────────────────────────────────
+    const canvas = document.getElementById('hero-canvas');
+    const ctx = canvas.getContext('2d');
+    const heroEl = document.getElementById('hero');
+    const loaderBar = document.getElementById('loader-bar');
+    const loaderEl = document.getElementById('loader');
+
+    // Frame Store (Premium HD)
+    let frames = [];
+    let totalFrames = 0;
+    let currentIdx = 0;
+    const CAPTURE_W = 1920; // Full HD clarity for premium visuals
+    const FPS = 10;
+
+    // ─── CANVAS RESIZE ───────────────────────────────────────────
+    function resizeCanvas() {
+      if (!canvas) return;
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      renderFrame();
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function renderFrame() {
+      const img = frames[currentIdx];
+      if (!img) return;
+      const cw = canvas.width, ch = canvas.height;
+      const scale = Math.max(cw / img.width, ch / img.height);
+      const sw = img.width * scale, sh = img.height * scale;
+      ctx.clearRect(0, 0, cw, ch);
+      ctx.drawImage(img, (cw - sw) / 2, (ch - sh) / 2, sw, sh);
+    }
+
+    // ─── LIGHTWEIGHT EXTRACTION ──────────────────────────────────
+    function extractFrames(video, onDone) {
+      const offscreen = document.createElement('canvas');
+      offscreen.width = CAPTURE_W;
+      offscreen.height = Math.round(CAPTURE_W * (video.videoHeight / video.videoWidth));
+      const octx = offscreen.getContext('2d');
+
+      totalFrames = Math.max(1, Math.floor(video.duration * FPS));
+      frames = new Array(totalFrames).fill(null);
+
+      let i = 0;
+      let done = false;
+
+      function captureNext() {
+        if (i >= totalFrames || done) {
+          if (!done) { done = true; onDone(); }
+          return;
+        }
+        video.currentTime = (i / FPS) + 0.01;
+      }
+
+      video.addEventListener('seeked', function onSeeked() {
+        if (done) return;
+        octx.drawImage(video, 0, 0, offscreen.width, offscreen.height);
+        createImageBitmap(offscreen).then(bmp => {
+          frames[i] = bmp;
+          i++;
+          loaderBar.style.width = Math.round((i / totalFrames) * 100) + '%';
+          document.getElementById('loader-text').innerText =
+            'Preparing your ritual… ' +
+            Math.round((i / totalFrames) * 100) + '%';
+          captureNext();
+        }).catch(err => {
+          i++;
+          captureNext();
+        });
+      }, { once: false });
+
+      captureNext();
+    }
+
+    // ─── BOOT ────────────────────────────────────────────────────
+    (function boot() {
+      const video = document.createElement('video');
+      video.src = 'tea-story-final.mp4';
+      video.muted = true;
+      video.playsInline = true;
+      video.preload = 'auto';
+      video.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0.01;';
+      document.body.appendChild(video);
+
+      const start = () => {
+        extractFrames(video, () => dismissLoader());
+      };
+
+      if (video.readyState >= 1) start();
+      else video.addEventListener('loadedmetadata', start);
+
+
+
+      video.load();
+    })();
+
+    function dismissLoader() {
+      if (loaderEl.style.display === 'none') return;
+      loaderEl.classList.add('hidden');
+      setTimeout(() => {
+        loaderEl.style.display = 'none';
+        initScrollSystem();
+      }, 850);
+    }
+
+    // ─── SCROLL SYSTEM ───────────────────────────────────────────
+    let targetIdx = 0;
+    let currentIdxLerp = 0;
+
+    function initScrollSystem() {
+      function onScroll() {
+        const hH = heroEl.offsetHeight || window.innerHeight * 8, hT = heroEl.offsetTop || 0;
+        const hp = Math.min(1, Math.max(0, (window.scrollY - hT) / (hH - window.innerHeight)));
+        targetIdx = Math.floor(hp * (totalFrames - 1));
+
+        const totalS = document.documentElement.scrollHeight - window.innerHeight;
+        const pp = totalS > 0 ? (window.scrollY / totalS) : 0;
+        document.getElementById('scroll-fill').style.height = (pp * 100) + '%';
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      (function loop() {
+        currentIdxLerp += (targetIdx - currentIdxLerp) * 0.12;
+        currentIdx = Math.round(currentIdxLerp);
+        renderFrame();
+        const hp = currentIdxLerp / (Math.max(1, totalFrames) - 1);
+        updateOverlays(hp);
+        requestAnimationFrame(loop);
+      })();
+    }
+
+
+
+
+
+
+    // ─── OVERLAY LOGIC ──────────────────────────────────────────
+    // Wisdom: two lines. Line 1 = 3 words, Line 2 = 3 words.
+    // Each word is a <span> with a trailing non-breaking space so
+    // inline-block elements don't collapse gaps.
+    const wisdomEl = document.getElementById('wisdom-text');
+    const wisdomLine1 = ['A', 'single', 'bag.'];
+    const wisdomLine2 = ['Ancient', 'wisdom', 'inside.'];
+    const wordSpans = [];
+
+    function buildWisdomLine(words) {
+      const line = document.createElement('span');
+      line.style.cssText = 'display:block;';
+      words.forEach((w, i) => {
+        const sp = document.createElement('span');
+        sp.className = 'word';
+        // Use a real space character + word — works with inline display
+        sp.style.cssText = 'opacity:0;display:inline;';
+        sp.textContent = (i > 0 ? '\u00A0' : '') + w;
+        line.appendChild(sp);
+        wordSpans.push(sp);
+      });
+      wisdomEl.appendChild(line);
+    }
+    buildWisdomLine(wisdomLine1);
+    buildWisdomLine(wisdomLine2);
+
+    const serenEl = document.getElementById('seren-text');
+    const serenChars = 'SEREN.'.split('');
+    serenEl.textContent = '';
+    const serenSpans = serenChars.map(c => {
+      const sp = document.createElement('span');
+      sp.style.cssText = 'opacity:0;display:inline-block;transition:opacity 0.25s';
+      sp.textContent = c;
+      serenEl.appendChild(sp);
+      return sp;
+    });
+
+    function mapRange(val, a, b, c, d) { return c + ((val - a) / (b - a)) * (d - c); }
+    function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+    function fadeVal(p, s, e) { return clamp(mapRange(p, s, e, 0, 1), 0, 1); }
+    function pulseVal(p, fi, fo) {
+      if (p < fi[0]) return 0;
+      if (p < fi[1]) return mapRange(p, fi[0], fi[1], 0, 1);
+      if (!fo || p < fo[0]) return 1;
+      if (p < fo[1]) return mapRange(p, fo[0], fo[1], 1, 0);
+      return 0;
+    }
+
+    const ovCraft = document.getElementById('ov-craft');
+
+    function updateOverlays(p) {
+      // 1. TITLE 3–17%
+      document.getElementById('ov-title').style.opacity = pulseVal(p, [0.03, 0.07], [0.13, 0.17]);
+
+      // 2. WISDOM 16–30%, word-by-word
+      document.getElementById('ov-wisdom').style.opacity = pulseVal(p, [0.16, 0.20], [0.26, 0.30]);
+      const wRel = clamp((p - 0.16) / 0.10, 0, 1);
+      wordSpans.forEach((sp, i) => { sp.style.opacity = wRel * wordSpans.length > i ? 1 : 0; });
+
+      // 3. CRAFT 28–44%, slide from right
+      ovCraft.style.opacity = pulseVal(p, [0.28, 0.33], [0.40, 0.44]);
+      ovCraft.style.transform = `translateX(${p < 0.28 ? 60 : clamp(mapRange(p, 0.28, 0.33, 60, 0), 0, 60)}px)`;
+
+      // 4. NATURE 43–57%
+      document.getElementById('ov-nature').style.opacity = pulseVal(p, [0.43, 0.47], [0.53, 0.57]);
+
+      // 5. POUR / WAIT / BREATHE 56–72%
+      document.getElementById('ov-pour').style.opacity = (p >= 0.56 && p <= 0.72) ? 1 : 0;
+      const fadeOut5 = p >= 0.68 ? clamp(mapRange(p, 0.68, 0.72, 1, 0), 0, 1) : null;
+      document.getElementById('pw-pour').style.opacity = fadeOut5 ?? fadeVal(p, 0.57, 0.60);
+      document.getElementById('pw-wait').style.opacity = fadeOut5 ?? fadeVal(p, 0.60, 0.63);
+      document.getElementById('pw-breathe').style.opacity = fadeOut5 ?? fadeVal(p, 0.63, 0.66);
+
+      // 6. TIME 70–84%
+      document.getElementById('ov-time').style.opacity = pulseVal(p, [0.70, 0.74], [0.80, 0.84]);
+
+      // 7. SEREN 83–96%, char-by-char
+      document.getElementById('ov-seren').style.opacity = pulseVal(p, [0.83, 0.87], [0.93, 0.96]);
+      const sRel = clamp((p - 0.83) / 0.07, 0, 1);
+      serenSpans.forEach((sp, i) => { sp.style.opacity = sRel * serenSpans.length > i ? 1 : 0; });
+
+      // 8. CTA 93%+
+      const ctaO = fadeVal(p, 0.93, 0.97);
+      document.getElementById('ov-cta').style.opacity = ctaO;
+      document.getElementById('ov-cta').style.pointerEvents = ctaO > 0.5 ? 'all' : 'none';
+    }
+
+    // ─── GSAP SECTION ENTRANCES ──────────────────────────────────
+    gsap.from('.card', {
+      scrollTrigger: { trigger: '#collection', start: 'top 80%', toggleActions: 'play none none reverse' },
+      y: 60, opacity: 0, duration: 1, stagger: 0.18, ease: 'power3.out'
+    });
+    gsap.from('.coll-header', {
+      scrollTrigger: { trigger: '#collection', start: 'top 85%', toggleActions: 'play none none reverse' },
+      y: 40, opacity: 0, duration: 1, ease: 'power3.out'
+    });
+    gsap.from('#newsletter .nl-title, #newsletter .nl-sub, #newsletter .nl-form', {
+      scrollTrigger: { trigger: '#newsletter', start: 'top 80%', toggleActions: 'play none none reverse' },
+      y: 30, opacity: 0, duration: 1, stagger: 0.15, ease: 'power3.out'
+    });
+
+
+
+
+  </script>
+
+</body>
+
+</html>
